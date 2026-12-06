@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu 2027 empieza acá · melgalli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, girly con criterio, quiet luxury; una amiga que te hace buenas preguntas.
+   IDEA: un planner/journal de fin de año que se va completando página por página.
+   PICTURE: la tarjeta-mapa final en formato historia, más un tulipán con moño en la portada.
+   COLOUR and TYPE: bordó dominante, crema para las páginas, rosa de acento. Baloo 2 + Fraunces itálica + Inter.
+   LAYOUT: una sola columna tipo app, una pregunta por pantalla, barra de progreso arriba. */
+:root{color-scheme:light;--bordo:#7A3B44;--deep:#632F37;--rosa:#F3B8C4;--crema:#F0DDBF;--soft:#F7ECD9;--blush:#FBF0EC;--cafe:#5C4636}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--cafe);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0;color:var(--deep)}
+.it{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--bordo);outline-offset:3px}
+#p7 :focus-visible,.form :focus-visible,.foot :focus-visible,.bzcta a:focus-visible,.jhead :focus-visible{outline-color:var(--rosa)}
+::placeholder{color:#7d6a5e;opacity:1;font-style:italic}
+input[aria-invalid=true]{border-color:#B3261E!important;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--bordo);color:var(--blush);padding:10px 16px;border-radius:99px;z-index:9}.skip:focus{left:12px}
+[tabindex="-1"]:focus{outline:none}
+p,li,.steps span,.mods span,.mapinfo span{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QSWZF90TG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9QSWZF90TG');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1858274145503502');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<!-- Meta Pixel Code (noscript) -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code (noscript) -->
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px) 0;max-width:620px;margin:0 auto;color:var(--rosa)}
+.wm{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.01em}
+.top small{color:var(--crema);opacity:.8;font-size:13px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bordo);max-width:620px;margin:12px auto 0;padding:12px max(5vw,18px)}
+.prog.off{visibility:hidden}
+.page{scroll-margin-top:60px}
+.bar{height:6px;border-radius:9px;background:rgba(243,184,196,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rosa);border-radius:9px;transition:width .5s ease}
+.wrap{max-width:620px;margin:0 auto;padding:6px max(5vw,18px) 48px}
+.page{display:none;background:var(--soft);border-radius:28px;padding:clamp(24px,5vw,40px);box-shadow:0 18px 40px rgba(50,20,25,.28);animation:in .45s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kick{font-size:14px;color:var(--bordo);font-weight:600;margin:0 0 8px}
+.page h2{font-size:clamp(30px,6vw,42px);margin-bottom:10px}
+.page p.lead{margin:0 0 22px;font-size:17px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px}
+.btn{min-height:50px;border:0;border-radius:99px;padding:0 26px;background:var(--bordo);color:var(--blush);font-weight:600;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--deep)}.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.ghost{background:none;color:var(--bordo);border:0;min-height:44px;padding:0 6px;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.msg{font-size:14px;color:var(--bordo);margin-top:10px}.msg:empty{display:none}
+.page:not(#p6):not(#p7) .nav{position:sticky;bottom:0;z-index:2;margin:20px calc(-1*clamp(24px,5vw,40px)) calc(-1*clamp(24px,5vw,40px));padding:12px clamp(24px,5vw,40px) calc(12px + env(safe-area-inset-bottom));background:var(--soft);border-radius:0 0 28px 28px;box-shadow:0 -10px 14px -6px rgba(99,47,55,.12)}
+@media(min-width:600px){.tile{aspect-ratio:4/3}}
+</style>
+
+
+<style>
+:root{--r-s:8px;--r-m:16px;--r-l:28px}
+.site{display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,18px);max-width:1120px;margin:0 auto}
+.site .wm{color:var(--bordo)}
+.anch{display:flex;gap:6px}
+.site a{color:var(--bordo);font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:99px}
+.site a:hover{background:var(--blush)}
+@media(max-width:600px){.anch a{display:none}.anch a[href="#ebook"]{display:inline-flex}}
+.hero2{max-width:1120px;margin:0 auto;padding:clamp(16px,4vw,48px) max(5vw,18px) clamp(32px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero2 .kick{color:var(--bordo);font-weight:600;font-size:14px;margin:0 0 14px}
+.hero2 h1{font-size:clamp(44px,7.2vw,76px);color:var(--bordo);letter-spacing:-.01em}
+.hero2 .tagl{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--cafe);margin:12px 0 0;line-height:1.3}
+.hero2 .lede{font-size:17px;max-width:44ch;margin:20px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.ctas .a1{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--bordo);color:var(--blush);font-weight:600;text-decoration:none}
+.ctas .a1:hover{background:var(--deep)}
+.ctas .a2{display:inline-flex;align-items:center;min-height:44px;color:var(--bordo);font-weight:600;text-underline-offset:4px}
+.sc{--u:2px;width:100%;aspect-ratio:9/16;background:var(--bordo);border-radius:var(--r-m);box-shadow:0 22px 44px rgba(99,47,55,.28);padding:calc(var(--u)*10) calc(var(--u)*9);display:flex;flex-direction:column;text-align:left}
+.sc-m{font:800 calc(var(--u)*8) "Baloo 2",system-ui,sans-serif;color:var(--rosa)}
+.sc-y{font:800 calc(var(--u)*30)/1 "Baloo 2",system-ui,sans-serif;color:var(--blush);margin-top:calc(var(--u)*10);letter-spacing:-.02em}
+.sc-e{font:italic 400 calc(var(--u)*10)/1.1 Fraunces,Georgia,serif;color:var(--rosa);margin-top:calc(var(--u)*2)}
+.sc-c{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*3);margin-top:auto}
+.sc-c i{white-space:nowrap;font:600 calc(var(--u)*7.8) Inter,system-ui,sans-serif;font-style:normal;background:var(--crema);color:var(--deep);padding:calc(var(--u)*2) calc(var(--u)*5);border-radius:99px}
+.sc-q{font:italic 400 calc(var(--u)*8)/1.2 Fraunces,Georgia,serif;background:var(--rosa);color:var(--deep);border-radius:calc(var(--u)*5);padding:calc(var(--u)*5);margin-top:calc(var(--u)*6)}
+.bk{--u:2px;aspect-ratio:935/1210;background:var(--bordo);border-radius:var(--r-s);box-shadow:0 22px 44px rgba(99,47,55,.28);padding:calc(var(--u)*12) calc(var(--u)*10);display:flex;flex-direction:column;justify-content:center;text-align:left;width:100%}
+.bk-m{font:800 calc(var(--u)*7) "Baloo 2",system-ui,sans-serif;color:var(--rosa);margin-bottom:calc(var(--u)*8)}
+.bk-t{font:800 calc(var(--u)*14)/1.02 "Baloo 2",system-ui,sans-serif;color:var(--rosa);letter-spacing:-.01em}
+.bk-s{font:italic 400 calc(var(--u)*7.6)/1.3 Fraunces,Georgia,serif;color:var(--blush);margin-top:calc(var(--u)*6)}
+.pair{width:100%;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,46fr);column-gap:clamp(14px,2.4vw,24px);align-items:end}
+.pair figure{margin:0;text-align:center}
+.pair figure{display:contents}.pair figcaption{align-self:start;text-align:center}.pair .story .sc{grid-area:1/1}.pair .story figcaption{grid-area:2/1}.pair .book .bk{grid-area:1/2}.pair .book figcaption{grid-area:2/2}
+.pair img{display:block;width:100%;height:auto;box-shadow:0 22px 44px rgba(99,47,55,.28)}
+
+
+.pair figcaption{font-size:14px;color:var(--cafe);margin-top:12px}
+@media(max-width:900px){.hero2{grid-template-columns:1fr}.pair{max-width:440px;margin:0 auto;width:100%}.steps{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}}
+.steps{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px) clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none}
+.steps a{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;height:100%;padding:16px 18px;border-radius:var(--r-m);background:var(--blush);text-decoration:none;color:var(--cafe);border:1.5px solid transparent}
+.steps a:hover{border-color:var(--rosa)}
+.steps b{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bordo);color:var(--blush);font:700 18px "Baloo 2",system-ui,sans-serif}
+.steps strong{color:var(--deep);font-size:16px}
+.steps span{font-size:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.journey{background:var(--bordo);padding:8px 0 8px}
+.jhead{text-align:center;color:var(--crema);max-width:940px;margin:0 auto;padding:clamp(36px,6vw,64px) max(5vw,18px) 4px}
+.jhead .num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rosa);color:var(--deep);font:700 20px "Baloo 2",system-ui,sans-serif;margin-bottom:12px}
+.jhead h2{color:var(--blush);font-size:clamp(32px,6vw,46px)}
+.jhead p{margin:12px auto 0;font-size:17px;max-width:52ch}
+.mapinfo{list-style:none;padding:0;margin:28px auto 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left;max-width:900px}
+.mapinfo li{background:var(--deep);border-radius:var(--r-m);padding:18px 20px}
+.mapinfo strong{display:block;color:var(--rosa);font-size:15px;margin-bottom:6px}
+.mapinfo span{font-size:15px;line-height:1.55;color:var(--crema)}
+@media(max-width:760px){.mapinfo{grid-template-columns:1fr}}
+</style>
+<a class="skip" href="#mapa">Saltar al mapa</a>
+<nav class="site" aria-label="Secciones"><span class="wm">melgalli</span><span class="anch"><a href="#mapa">Mapa</a><a href="#ebook">Ebook</a><a href="#brandazo">Brandazo</a><a href="/">Inicio</a></span></nav>
+<main>
+<section class="hero2">
+  <div>
+    <p class="kick">Recursos gratis para empezar el año</p>
+    <h1>Tu 2027 empieza acá</h1>
+    <p class="tagl">Primero lo imaginás, después lo planificás.</p>
+    <p class="lede">Tres pasos para empezar el año con claridad: imaginar cómo querés que sea tu 2027, convertirlo en objetivos concretos y llevarlo a un sistema para seguir tus avances.</p>
+    <div class="ctas"><a class="a1" href="#mapa">Empezar por mi mapa</a><a class="a2" href="#ebook">Ir directo al ebook</a></div>
+  </div>
+  <div class="pair">
+    <figure class="story"><div class="sc" id="miniCard" role="img" aria-label="Ejemplo de mapa 2027 en formato historia"><span class="sc-m">melgalli</span><span class="sc-y">2027</span><span class="sc-e">mi era de foco</span><span class="sc-c"><i>Mañanas lentas</i><i>Viajes cortos</i></span><span class="sc-q">tomarme vacaciones sin culpa</span></div><figcaption>Tu mapa, para compartir</figcaption></figure>
+    <figure class="book"><div class="bk" role="img" aria-label="Tapa del ebook Tus objetivos para 2027"><span class="bk-m">melgalli</span><span class="bk-t">Tus objetivos para 2027</span><span class="bk-s">Una guía para definirlos y avanzar paso a paso</span></div><figcaption>El ebook, 39 páginas</figcaption></figure>
+  </div>
+</section>
+<ol class="steps" aria-label="Los tres pasos">
+  <li><a href="#mapa"><b>1</b><strong>Imaginá tu año</strong><span>Armá tu mapa 2027 en 5 preguntas.</span></a></li>
+  <li><a href="#ebook"><b>2</b><strong>Planificalo</strong><span>Convertilo en objetivos con el ebook gratis.</span></a></li>
+  <li><a href="#brandazo"><b>3</b><strong>Seguí tus avances</strong><span>Llevá tu plan a un sistema. Con un regalo sorpresa.</span></a></li>
+</ol>
+<section class="journey" id="mapa">
+<div class="jhead"><span class="num" aria-hidden="true">1</span><h2>Imaginá tu año</h2><p>El mapa 2027 es un ejercicio corto para pensar el año que viene antes de planificarlo. No empieza por las tareas ni por los números: empieza por cómo querés vivir y qué querés construir.</p>
+<ul class="mapinfo">
+<li><strong>Qué vas a hacer</strong><span>Responder cinco preguntas: cuál es tu era 2027, cómo querés que se sienta, qué soltás y qué sumás, tus objetivos y lo que querés poder hacer a fin de 2027.</span></li>
+<li><strong>Qué te llevás</strong><span>Una tarjeta con tu mapa en formato historia, lista para guardar de fondo de pantalla o compartir.</span></li>
+<li><strong>Para qué sirve</strong><span>Para tener claro hacia dónde vas. Es el punto de partida del ebook, donde convertís este mapa en objetivos medibles y un plan para todo el año.</span></li>
+</ul></div>
+<div class="prog off" aria-hidden="true"><div class="bar"><i id="bar"></i></div></div>
+
+<div class="wrap">
+
+<style>
+.hero{text-align:center}
+.hero svg{width:min(150px,42vw);height:auto;display:block;margin:0 auto 6px}
+.hero .h1like{font-size:clamp(30px,7vw,40px);color:var(--bordo)}
+.hero .h1like span{display:block;font-family:Fraunces,serif;font-style:italic;font-weight:400;font-size:.42em;color:var(--cafe);margin-top:6px}
+.hero p{max-width:42ch;margin:16px auto 22px;font-size:17px}
+.field{display:block;text-align:left;margin:0 0 14px}
+.field span{display:block;font-size:14px;font-weight:600;color:var(--bordo);margin-bottom:6px}
+input[type=text],input[type=email],textarea{width:100%;font-size:16px;padding:13px 16px;border-radius:16px;border:1.5px solid #a88a7a;background:var(--blush);color:var(--cafe)}
+input:focus,textarea:focus{border-color:var(--bordo);outline:none;box-shadow:0 0 0 3px rgba(243,184,196,.6)}
+textarea{min-height:84px;resize:vertical}
+.meta{font-size:13px;opacity:.8;margin-top:12px}
+</style>
+<section class="page on hero" id="p0">
+  <svg viewBox="0 0 240 210" aria-hidden="true">
+    <ellipse cx="120" cy="196" rx="70" ry="8" fill="#e8d3bf"/>
+    <path d="M120 120 C118 150 121 175 120 196" stroke="#5C4636" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M120 170 C96 150 80 152 72 162 C92 160 104 168 120 182Z" fill="#8a6a55"/>
+    <path d="M120 160 C146 138 162 142 170 150 C150 150 136 158 120 172Z" fill="#8a6a55"/>
+    <path d="M86 58 C84 96 100 124 120 126 C140 124 156 96 154 58 C142 72 132 74 120 52 C108 74 98 72 86 58Z" fill="#7A3B44"/>
+    <path d="M120 52 C130 72 140 76 154 58 C156 92 142 120 124 125 C134 104 134 80 120 52Z" fill="#632F37"/>
+    <path d="M98 70 C100 92 108 108 116 116" stroke="#F3B8C4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g fill="#F3B8C4" stroke="#e79fae" stroke-width="2">
+      <path d="M120 140 C100 124 84 128 86 140 C88 152 104 150 120 140Z"/>
+      <path d="M120 140 C140 124 156 128 154 140 C152 152 136 150 120 140Z"/>
+      <path d="M116 142 L104 168 L112 166 L118 144Z"/><path d="M124 142 L136 168 L128 166 L122 144Z"/>
+      <circle cx="120" cy="140" r="6"/>
+    </g>
+  </svg>
+  <h2 class="h1like" tabindex="-1">¿Empezamos?<span>tu mapa en cinco preguntas</span></h2>
+  <label class="field"><span>¿Cómo te llamás?</span><input type="text" id="name" maxlength="22" placeholder="Tu nombre" autocomplete="given-name"></label>
+  <button class="btn" data-next style="width:100%">Empezar mi mapa</button>
+  <button class="ghost" id="resume" type="button" hidden>Seguir donde quedaste</button>
+  <p class="meta">Te lleva unos 5 minutos. Tus respuestas quedan solo en tu teléfono.</p>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--bordo);background:transparent;color:var(--bordo);cursor:pointer;font-weight:500;font-size:15px;transition:all .15s}
+.chip.sel{background:var(--bordo);color:var(--blush)}
+@media(max-width:480px){.chips.sm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#eras{display:grid;grid-template-columns:1fr 1fr}#eras .chip{padding:0 10px;font-size:14px}#eras .chip:last-child:nth-child(odd){grid-column:1/-1}}
+.chips.sm .chip{flex:none;min-height:44px;font-size:14px;padding:0 14px;border-color:#a88a7a;color:var(--cafe)}
+.or{margin:18px 0 0}
+</style>
+<section class="page" id="p1">
+  <p class="kick">Pregunta 1 de 5</p>
+  <h2 id="h-p1" tabindex="-1">Si 2027 fuera una era, ¿cuál sería?</h2>
+  <p class="lead">Completá la frase <em>"mi era de…"</em>. No tiene que ser perfecta: elegí la que hoy te nombra mejor.</p>
+  <div class="chips" id="eras" role="group" aria-labelledby="h-p1"></div>
+  <label class="field or"><span>O escribí la tuya: mi era de…</span><input type="text" id="eraX" maxlength="24" placeholder="por ejemplo, empezar de nuevo"></label>
+  <div class="msg" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" data-prev>Volver</button><button class="btn" data-next>Seguir</button></div>
+</section>
+
+<style>
+.mood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:3/4;border-radius:16px;border:0;cursor:pointer;position:relative;padding:12px;display:flex;align-items:flex-end;text-align:left;font-family:Fraunces,serif;font-style:italic;font-size:clamp(15px,3.6vw,19px);line-height:1.15;color:var(--deep);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.tile:hover{transform:translateY(-2px)}
+.tile.sel{box-shadow:0 0 0 3px var(--bordo);transform:scale(.97)}
+.tile .ck{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--bordo);color:var(--blush);display:none;place-items:center;font:600 14px Inter}
+.tile.sel .ck{display:grid}
+.tile svg{position:absolute;top:14px;left:12px;width:34px;height:34px;opacity:.85}
+@media(max-width:480px){.tile{aspect-ratio:4/5;font-size:15px}}
+@media(max-width:340px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="page" id="p2">
+  <p class="kick">Pregunta 2 de 5</p>
+  <h2 id="h-p2" tabindex="-1">¿Cómo querés que se sienta tu año?</h2>
+  <p class="lead">Armá tu moodboard: elegí hasta 3.</p>
+  <div class="mood" id="mood" role="group" aria-labelledby="h-p2"></div>
+  <div class="msg" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" data-prev>Volver</button><button class="btn" data-next>Seguir</button></div>
+</section>
+
+<section class="page" id="p3">
+  <p class="kick">Pregunta 3 de 5</p>
+  <h2 id="h-p3" tabindex="-1">Lo que soltás y lo que sumás</h2>
+  <p class="lead">Para que entre lo nuevo, algo tiene que hacer lugar.</p>
+  <label class="field"><span>En 2027 suelto…</span><input type="text" id="soltar" maxlength="40" placeholder="escribilo con tus palabras"></label>
+  <div class="chips sm" data-fill="soltar"></div>
+  <label class="field" style="margin-top:20px"><span>En 2027 sumo…</span><input type="text" id="sumar" maxlength="40" placeholder="escribilo con tus palabras"></label>
+  <div class="chips sm" data-fill="sumar"></div>
+  <div class="msg" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" data-prev>Volver</button><button class="btn" data-next>Seguir</button></div>
+</section>
+
+<style>
+.obj{display:grid;gap:10px;margin-bottom:14px}
+.obj label{display:flex;gap:10px;align-items:center}
+.obj b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:var(--deep);display:grid;place-items:center;font:700 16px "Baloo 2",system-ui,sans-serif}
+.tog{display:flex;gap:10px;align-items:center;font-size:14px;margin-top:-4px;cursor:pointer;min-height:44px}
+.tog input{width:24px;height:24px;accent-color:var(--bordo)}
+</style>
+<section class="page" id="p4">
+  <p class="kick">Pregunta 4 de 5</p>
+  <h2 id="h-p4" tabindex="-1">Tu negocio en 2027</h2>
+  <p class="lead">Acá va lo concreto. Tres objetivos alcanzan: mejor pocos y claros.</p>
+  <div class="obj">
+    <label><b>1</b><input type="text" id="o1" aria-label="Objetivo 1" autocomplete="off" maxlength="48" placeholder="Ej.: ordenar mis números"></label>
+    <label><b>2</b><input type="text" id="o2" aria-label="Objetivo 2" autocomplete="off" maxlength="48" placeholder="Ej.: publicar con constancia"></label>
+    <label><b>3</b><input type="text" id="o3" aria-label="Objetivo 3" autocomplete="off" maxlength="48" placeholder="Ej.: mis primeras 10 clientas"></label>
+  </div>
+  <label class="field"><span>Algo que quiero lanzar o empezar</span><input type="text" id="lanzar" maxlength="44" placeholder="tienda online, un taller…"></label>
+  <label class="field"><span>Un número que quiero alcanzar</span><input type="text" id="numero" maxlength="34" placeholder="ej.: 30 clientas nuevas"></label>
+  <label class="tog"><input type="checkbox" id="showNum"> Mostrar mi número en la tarjeta</label>
+  <div class="msg" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" data-prev>Volver</button><button class="btn" data-next>Seguir</button></div>
+</section>
+
+<section class="page" id="p5">
+  <p class="kick">Pregunta 5 de 5</p>
+  <h2 id="h-p5" tabindex="-1">A fin de 2027 quiero poder…</h2>
+  <p class="lead">Pensá en tu tiempo, tu plata, tus decisiones. ¿Qué te gustaría poder hacer que hoy todavía no podés?</p>
+  <label class="field"><textarea id="poder" aria-labelledby="h-p5" maxlength="90" placeholder="tomarme las vacaciones de invierno con mis hijos sin culpa"></textarea></label>
+  <label class="field"><span>Y para eso, dejo de…</span><input type="text" id="dejo" maxlength="40" placeholder="hacer todo sola"></label>
+  <div class="msg" aria-live="polite"></div>
+  <div class="nav"><button class="ghost" data-prev>Volver</button><button class="btn" id="make">Armar mi mapa</button></div>
+</section>
+
+<style>
+#p7{background:transparent;box-shadow:none;padding:0;color:var(--crema)}
+#p7 h2{color:var(--blush);text-align:center;font-size:clamp(30px,7vw,44px)}
+#p7 .lead{text-align:center;color:var(--crema)}
+.card{display:block;width:min(100%,clamp(240px,calc((100svh - 330px)*.5625),380px));aspect-ratio:9/16;margin:0 auto;border-radius:16px;box-shadow:0 24px 50px rgba(30,10,15,.45);background:var(--deep)}
+.acts{display:grid;gap:10px;max-width:380px;margin:20px auto 0}
+.acts .btn{background:var(--rosa);color:var(--deep)}
+.acts .btn.alt{background:transparent;color:var(--blush);border:1.5px solid var(--rosa)}
+.next{background:var(--soft);color:var(--cafe);border-radius:28px;padding:24px;max-width:380px;margin:26px auto 0}
+.next h3{font:700 22px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--deep);margin:0 0 6px}
+.next a{display:inline-flex;align-items:center;min-height:46px;margin-top:12px;padding:0 22px;border-radius:99px;background:var(--bordo);color:var(--blush);text-decoration:none;font-weight:600}
+#p7 .msg{color:var(--rosa);text-align:center}
+.again{display:block;margin:18px auto 0;color:var(--rosa);font-size:15px}
+</style>
+<section class="page" id="p7">
+  <h2 id="hi" tabindex="-1">Tu 2027 ya tiene mapa</h2>
+  <p class="lead">Guardalo, ponelo de fondo de pantalla o compartilo en historias.</p>
+  <img class="card" id="cardImg" alt="Tu mapa 2027">
+  <div class="acts">
+    <button class="btn" id="dl">Descargar para historias</button>
+    <button class="btn alt" id="share">Compartir y etiquetar a @_melgalli</button>
+  </div>
+  <div class="msg" aria-live="polite"></div>
+  <div class="next">
+    <h3>Ya tenés tu mapa. Ahora armá el plan.</h3>
+    <p style="margin:0">En el ebook <span class="it">Tus objetivos para 2027</span> vas a definir tus objetivos, medirlos y repartirlos a lo largo del año, paso a paso.</p>
+    <a href="/recursos/tus-objetivos-para-2027.pdf" download>Descargar el ebook gratis</a>
+  </div>
+  <button class="ghost again" id="again">Empezar de nuevo</button>
+</section>
+
+</div>
+</section>
+<style>
+.eb{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,96px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start;scroll-margin-top:10px}
+.eb .covbig{width:100%;max-width:360px;margin:0 auto}
+.stepn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bordo);color:var(--blush);font:700 15px "Baloo 2",system-ui,sans-serif;margin-right:10px;vertical-align:middle}
+.eb .kick{color:var(--bordo);font-weight:600;font-size:14px;margin:0 0 10px}
+.eb h2{font-size:clamp(34px,5.5vw,52px);color:var(--bordo)}
+.eb .subt{font-family:Fraunces,serif;font-style:italic;font-size:21px;color:var(--cafe);margin:10px 0 18px}
+.eb p{font-size:17px;margin:0 0 20px;max-width:60ch}
+.mods{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.mods li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--blush);border-radius:16px;padding:12px 16px}
+.mods b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--rosa);color:var(--deep);font:700 15px "Baloo 2",system-ui,sans-serif}
+.mods strong{display:block;color:var(--deep);font-weight:600}
+.mods span{font-size:14px}
+.inc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.inc .surp{background:var(--rosa)}
+.inc span{background:var(--crema);color:var(--deep);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.form{background:var(--bordo);border-radius:28px;padding:clamp(20px,4vw,30px);color:var(--crema)}
+.form h3{font:700 24px/1.1 "Baloo 2",system-ui,sans-serif;color:var(--blush);margin:0 0 6px}
+.form p{font-size:15px;color:var(--crema);margin:0 0 16px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input{background:var(--blush);border:0}
+.form .btn{width:100%;margin-top:12px;background:var(--rosa);color:var(--deep)}
+.form .ok{text-align:center}
+.form .ok a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:10px;border-radius:99px;background:var(--rosa);color:var(--deep);font-weight:600;text-decoration:none}
+.form small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+.form .err{color:var(--rosa);font-size:14px;margin-top:8px}.form .err:empty{display:none}
+.form .field{margin:0}.form .field span{color:var(--rosa)}
+@media(min-width:761px){.eb .covbig{position:sticky;top:24px}}
+@media(max-width:760px){.eb .covbig{display:none}.eb{grid-template-columns:1fr}.form .row{grid-template-columns:1fr}}
+.bzband{background:var(--blush);padding:clamp(40px,6vw,72px) 0}
+.bzin{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:center}
+.bzin .kick{color:var(--bordo);font-weight:600;font-size:14px;margin:0 0 8px}
+.bzin h2{font-size:clamp(28px,4.5vw,40px);color:var(--deep)}
+.bzin p{font-size:17px;margin:14px 0 0;max-width:58ch}
+.bzin ul{margin:14px 0 0;padding-left:20px}
+.bzin li{margin-bottom:6px}
+
+.giftbox{text-align:center;min-height:360px;width:100%;display:grid;place-items:center}
+.gbox{position:relative;display:block;width:200px;height:190px;margin:0 auto;border:0;background:none;cursor:pointer;padding:0}
+.gbody{position:absolute;left:12px;bottom:0;width:176px;height:124px;background:var(--bordo);border-radius:8px 8px 14px 14px;box-shadow:0 18px 34px rgba(99,47,55,.3)}
+.gbody:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:var(--rosa)}
+.gtag{position:absolute;right:-14px;bottom:22px;background:var(--blush);color:var(--deep);font:italic 400 15px Fraunces,Georgia,serif;padding:5px 12px;border-radius:99px;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(99,47,55,.18)}
+.glid{position:absolute;left:0;top:42px;width:200px;height:40px;background:var(--deep);border-radius:8px;z-index:2;transition:transform .8s cubic-bezier(.5,-.3,.3,1.4),opacity .8s;transform-origin:left bottom}
+.glid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:var(--rosa)}
+.gbow{position:absolute;top:-30px;left:50%;width:84px;height:34px;margin-left:-42px}
+.gbow:before,.gbow:after{content:"";position:absolute;top:0;width:40px;height:30px;border:6px solid var(--rosa);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gbow:before{left:0;transform:rotate(-18deg)}.gbow:after{right:0;transform:rotate(18deg)}
+.gbox:not(.open){animation:wig 2.8s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-3deg)}88%{transform:rotate(3deg)}92%{transform:rotate(-2deg)}}
+.gbox.open .glid{transform:translate(50px,-130px) rotate(30deg);opacity:0}
+.gtap{font:italic 400 19px Fraunces,Georgia,serif;color:var(--bordo);margin:16px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.gkick{font:700 20px "Baloo 2",system-ui,sans-serif;color:var(--deep);margin:0 0 6px}
+.bzwrap{width:min(100%,360px);animation:rise .7s ease both}
+.bzc{position:relative;aspect-ratio:1.586;border-radius:18px;padding:20px 22px;color:#F4F2F5;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+background:radial-gradient(120% 90% at 100% 0%,rgba(255,45,135,.55),rgba(255,45,135,0) 55%),radial-gradient(80% 70% at 0% 100%,rgba(255,45,135,.22),rgba(255,45,135,0) 60%),#141316;box-shadow:0 26px 50px rgba(20,19,22,.38),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bzc-top,.bzc-bot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bzc-logo{font:700 20px Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.bzc-logo b{color:#FF2D87;font-weight:700}
+.bzc-kind{font-size:12px;color:#D9D5DC;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px 10px}
+.bzc-main{display:flex;flex-direction:column;line-height:1}
+.bzc-big{font:800 clamp(44px,13vw,56px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#fff}
+.bzc-mid{font:600 20px Inter,system-ui,sans-serif;color:#FF6FAE;margin-top:6px}
+.bzc-bot{font:500 13px ui-monospace,Menlo,monospace;color:#B9B4BD}
+.bzc-bot span:first-child{color:#FF2D87}
+.bzin .bzwrap .bzc-txt{font-size:15px;color:var(--cafe);margin:16px 0 0;text-align:center}
+.bzin .bzwrap .bzgo{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;border-radius:12px;background:#FF2D87;color:#fff;font-weight:600;text-decoration:none;text-align:center;padding:0 16px}
+.bzin .bzwrap .bzgo:hover{background:#E81F77}
+.bzin .bzwrap .bzfine{font-size:13px;color:var(--cafe);margin:10px 0 0;text-align:center}
+.bzin .bzwrap .bzfine a{color:var(--deep)}
+.bzwrap .bzgo:focus-visible{outline:3px solid #141316;outline-offset:3px}
+.bzcta{text-align:center}
+.bzcta a{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;min-height:52px;padding:12px 28px;border-radius:99px;background:var(--deep);color:var(--blush);font-weight:600;text-decoration:none}
+.bzcta small{display:block;margin-top:10px;font-size:14px}
+.bzcta a.plain{display:inline;min-height:0;padding:0;background:none;color:var(--deep);text-decoration:underline}
+@media(max-width:900px){.bzin{grid-template-columns:1fr}.bzcta{text-align:left}.bzcta a:not(.plain){display:flex;width:100%}}
+.foot{background:var(--deep);color:var(--crema);text-align:center;padding:44px 18px}
+.foot .tag{font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--rosa)}
+.foot a{color:var(--crema);display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.foot small{display:block;margin-top:10px;font-size:13px;opacity:.8}
+</style>
+<section class="eb" id="ebook">
+  <div class="bk covbig" role="img" aria-label="Tapa del ebook Tus objetivos para 2027"><span class="bk-m">melgalli</span><span class="bk-t">Tus objetivos para 2027</span><span class="bk-s">Una guía para definirlos y avanzar paso a paso</span></div>
+  <div>
+    <p class="kick"><span class="stepn" aria-hidden="true">2</span>Planificalo con el ebook gratis</p>
+    <h2>Tus objetivos para 2027</h2>
+    <p class="subt">Una guía para definirlos y avanzar paso a paso</p>
+    <p>Convertí tus ideas en objetivos concretos, organizalos a lo largo del año y revisá tus avances. Una guía práctica con herramientas de planificación, indicadores y revisiones para tu proyecto y tu vida.</p>
+    <ul class="mods">
+      <li><b>1</b><div><strong>Mirar 2026 antes de planificar</strong><span>Una revisión del año y de cada área de tu vida.</span></div></li>
+      <li><b>2</b><div><strong>De la idea al objetivo</strong><span>El método SMART para escribir objetivos claros.</span></div></li>
+      <li><b>3</b><div><strong>Pocos objetivos, bien elegidos</strong><span>La matriz de impacto y esfuerzo para priorizar.</span></div></li>
+      <li><b>4</b><div><strong>Objetivos y resultados clave</strong><span>Cómo usar OKR en un proyecto pequeño.</span></div></li>
+      <li><b>5</b><div><strong>Cómo saber si vas avanzando</strong><span>Indicadores, tablero con semáforo y crecimiento real.</span></div></li>
+      <li><b>6</b><div><strong>Del año a la semana</strong><span>Planificación por trimestres y ciclos de 12 semanas.</span></div></li>
+      <li><b>7</b><div><strong>Revisar y ajustar</strong><span>Rituales de revisión y qué hacer cuando algo no sale.</span></div></li>
+    </ul>
+    <div class="inc"><span class="surp">Incluye un regalo sorpresa</span><span>39 páginas</span><span>Ejemplos resueltos</span><span>Ejercicios para completar</span><span>Plantillas de revisión</span></div>
+    <div class="form">
+      <div class="ok">
+        <h3>Descargalo gratis</h3>
+        <p>Es tuyo al instante, sin dejar datos. Y bajá hasta el final: hay un regalo sorpresa esperándote.</p>
+        <a href="/recursos/tus-objetivos-para-2027.pdf" download>Descargar el ebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bzband" id="brandazo">
+  <div class="bzin">
+    <div>
+      <p class="kick"><span class="stepn" aria-hidden="true">3</span>Seguí tus avances</p>
+      <h2>Tu plan, en un sistema</h2>
+      <p>Diseñé Brandazo para que los objetivos no queden en un PDF. Es un sistema de gestión de marketing y ventas donde todo está conectado:</p>
+      <ul>
+        <li>Tus objetivos y resultados clave, con su avance.</li>
+        <li>Tus indicadores, con la meta y el valor actual.</li>
+        <li>Tu calendario de contenidos, vinculado a tus campañas.</li>
+        <li>Tus clientas y consultas, ordenadas en un CRM.</li>
+      </ul>
+    </div>
+    <div class="giftbox">
+      <div id="giftClosed">
+        <p class="gkick">Un regalo sorpresa para vos</p>
+        <button class="gbox" id="gbox" type="button" aria-label="Abrir el regalo sorpresa">
+          <span class="glid"><span class="gbow" aria-hidden="true"></span></span>
+          <span class="gbody"><span class="gtag">para vos</span></span>
+        </button>
+        <p class="gtap">Tocalo para abrirlo</p>
+      </div>
+      <div class="bzwrap" id="bzcard" hidden>
+        <div class="bzc" role="img" aria-label="Tarjeta de regalo de Brandazo: 1 año de uso gratis">
+          <div class="bzc-top"><span class="bzc-logo"><b>/</b>brandazo</span><span class="bzc-kind">tarjeta de regalo</span></div>
+          <div class="bzc-main"><span class="bzc-big">1 año</span><span class="bzc-mid">de uso gratis</span></div>
+          <div class="bzc-bot"><span>/regalo de melgalli</span><span>12 meses</span></div>
+        </div>
+        <p class="bzc-txt">Tu regalo por descargar el ebook: un año para usar Brandazo sin costo.</p>
+        <a class="bzgo" href="#ebook" id="bzgo">Descargar el ebook y activarlo</a>
+        <p class="bzfine">¿Ya lo descargaste? Activalo en <a href="https://www.brandazo.com.ar">brandazo.com.ar</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="tag">todo empieza con una idea.</div><small><a href="https://www.instagram.com/_melgalli">@_melgalli</a> · <a href="/">melgalli.com.ar</a></small></footer>
+
+<canvas id="cv" width="1080" height="1920" hidden></canvas>
+
+<script>
+{
+const ERAS=['de calma','de foco','de animarme','de proyecto propio','de disfrute','de orden','de crecer','de volver a mí','de soltar'];
+const MOOD=[
+ ['Mañanas lentas','#F7D9CF','#F3B8C4','M8 26h18M10 26c0-6 3-9 7-9s7 3 7 9M24 20h3a3 3 0 0 1 0 6h-3M13 12c0-2 2-2 2-4M18 12c0-2 2-2 2-4'],
+ ['Agenda ordenada','#F0DDBF','#E9C8A8','M7 9h20v18H7zM7 14h20M12 6v5M22 6v5M11 19h4M18 19h5M11 23h4'],
+ ['Viajes cortos','#F3B8C4','#E9A3B3','M17 4c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9zM17 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],
+ ['Tiempo con los míos','#FBE3DC','#F3B8C4','M17 28S5 20 5 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 16-12 16z'],
+ ['Plata ordenada','#E9D2B4','#D9B48E','M6 24l7-7 5 4 10-11M22 10h6v6'],
+ ['Mi propio espacio','#F0DDBF','#E2C29E','M5 16L17 6l12 10M9 14v13h16V14M15 27v-7h4v7'],
+ ['Cuerpo en movimiento','#F6C9D2','#F3B8C4','M17 7a2.5 2.5 0 1 0 0 .1M12 14h10M17 14v7l-5 7M17 21l5 7'],
+ ['Aprender algo nuevo','#F0DDBF','#F3B8C4','M5 12l12-6 12 6-12 6zM10 15v6c4 3 10 3 14 0v-6'],
+ ['Un negocio que crece','#F3C6CF','#E6B596','M17 28V14M17 18c-5 0-8-3-8-8 5 0 8 3 8 8zM17 15c0-5 3-8 8-8 0 5-3 8-8 8z']
+];
+const SUG={soltar:['decir que sí a todo','compararme','hacer todo sola','postergarme'],sumar:['pedir ayuda','descansar sin culpa','mirar mis números','celebrar lo que logro']};
+const KEY='mapa2027';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.feel=S.feel||[];
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pages=[...document.querySelectorAll('.page')];
+let cur=0;const curS=()=>S;
+
+$('eras').innerHTML=ERAS.map(e=>{const t=e.replace(/^de /,'');return `<button class="chip" type="button" aria-pressed="false" data-era="${e}">${t[0].toUpperCase()+t.slice(1)}</button>`}).join('');
+$('mood').innerHTML=MOOD.map((m,i)=>`<button class="tile" type="button" aria-pressed="false" data-m="${i}" style="background:${i%2?'#F0DDBF':'#F3B8C4'}"><svg aria-hidden="true" focusable="false" viewBox="0 0 34 34" fill="none" stroke="#632F37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${m[3]}"/></svg><span class="ck" aria-hidden="true">✓</span>${m[0]}</button>`).join('');
+document.querySelectorAll('[data-fill]').forEach(d=>{const k=d.dataset.fill;d.innerHTML=SUG[k].map(s=>`<button class="chip" type="button">${s}</button>`).join('');d.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$(k).value=b.textContent;S[k]=b.textContent;d.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',c===b));save()}});
+
+const fields=['name','eraX','soltar','sumar','o1','o2','o3','lanzar','numero','poder','dejo'];
+fields.forEach(f=>{const el=$(f);if(S[f])el.value=S[f];el.addEventListener('input',()=>{S[f]=el.value.trim();if(f==='eraX'&&S.eraX){S.era='';paintEra()}save()})});
+$('showNum').checked=!!S.showNum;$('showNum').onchange=e=>{S.showNum=e.target.checked;save()};
+
+function paintEra(){document.querySelectorAll('[data-era]').forEach(b=>{const on=b.dataset.era===S.era;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})}
+$('eras').onclick=e=>{const b=e.target.closest('[data-era]');if(!b)return;S.era=b.dataset.era;S.eraX='';$('eraX').value='';paintEra();save()};
+function paintMood(){document.querySelectorAll('.tile').forEach(t=>{const on=S.feel.includes(+t.dataset.m);t.classList.toggle('sel',on);t.setAttribute('aria-pressed',on)})}
+$('mood').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;const i=+t.dataset.m,at=S.feel.indexOf(i);
+ if(at>-1)S.feel.splice(at,1);else if(S.feel.length<3)S.feel.push(i);else{msg('Elegí hasta 3. Sacá una para sumar otra.');return}
+ msg(S.feel.length+' de 3 elegidas');paintMood();save()};
+paintEra();paintMood();
+if(S.step>0&&S.step<6){$('resume').hidden=false;$('resume').onclick=()=>go(S.step)}
+function msg(t){const m=pages[cur].querySelector('.msg');if(m)m.textContent=t}
+function era(){return S.eraX?('de '+S.eraX.replace(/^de\s+/i,'')):S.era||''}
+function check(i){
+ if(i===1&&!era())return 'Elegí una era o escribí la tuya.';
+ if(i===2&&!S.feel.length)return 'Elegí al menos una sensación.';
+ if(i===4&&!(S.o1||S.o2||S.o3))return 'Escribí al menos un objetivo.';
+ return '';
+}
+function go(i){pages[cur].classList.remove('on');cur=i;const pg=pages[i];pg.classList.add('on');$('bar').style.width=(Math.max(Math.min(i,5)-.5,0)/5*100)+'%';document.querySelector('.prog').classList.toggle('off',i===0||i>=6);S.step=i;save();const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const top=pg.getBoundingClientRect().top;if(top<0||top>120)pg.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});const h=pg.querySelector('h1,h2');if(h)h.focus({preventScroll:true});msg('')}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{const w=check(cur);if(w){msg(w);return}go(cur+1)});
+document.querySelectorAll('[data-prev]').forEach(b=>b.onclick=()=>go(cur-1));
+
+$('make').onclick=()=>reveal();
+$('again').onclick=()=>{const g=$('again');if(!g.dataset.ok){g.dataset.ok=1;g.textContent='Tocá de nuevo para borrar tus respuestas';setTimeout(()=>{delete g.dataset.ok;g.textContent='Empezar de nuevo'},4000);return}delete g.dataset.ok;g.textContent='Empezar de nuevo';S={feel:[]};save();fields.forEach(f=>$(f).value='');$('showNum').checked=false;paintEra();paintMood();go(0)};
+
+const C={bordo:'#7A3B44',deep:'#632F37',rosa:'#F3B8C4',crema:'#F0DDBF',soft:'#F7ECD9',blush:'#FBF0EC'};
+function wrap(x,t,maxW,maxL){const w=t.split(/\s+/);let lines=[],l='';
+ for(const word of w){const tt=l?l+' '+word:word;if(x.measureText(tt).width>maxW&&l){lines.push(l);l=word}else l=tt}
+ if(l)lines.push(l);
+ if(lines.length>maxL){lines=lines.slice(0,maxL);lines[maxL-1]=lines[maxL-1].replace(/\s*\S*$/,'')+'…'}
+ return lines}
+function tulip(x,cx,cy,s,col){x.save();x.translate(cx,cy);x.scale(s,s);x.fillStyle=col;
+ x.beginPath();x.moveTo(-17,-35);x.bezierCurveTo(-18,-8,-8,10,0,11);x.bezierCurveTo(8,10,18,-8,17,-35);x.bezierCurveTo(10,-26,5,-25,0,-40);x.bezierCurveTo(-5,-25,-10,-26,-17,-35);x.fill();
+ x.fillRect(-1.5,10,3,22);x.restore()}
+function rr(x,X,Y,W,H,r){x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H)}
+
+async function draw(st){const S=st||curS();const era=()=>S.eraX?('de '+S.eraX.replace(/^de\s+/i,'')):S.era||'';
+ try{await Promise.all(['800 100px "Baloo 2"','italic 400 60px Fraunces','600 40px Inter','400 30px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+ const cv=$('cv'),x=cv.getContext('2d'),W=1080,H=1920,P=96;
+ x.fillStyle=C.bordo;x.fillRect(0,0,W,H);
+ x.textBaseline='alphabetic';
+ x.fillStyle=C.rosa;x.font='800 48px "Baloo 2", system-ui, sans-serif';x.fillText('melgalli',P,150);
+ x.font='500 30px Inter, system-ui, sans-serif';x.fillStyle=C.crema;x.textAlign='right';x.fillText(S.name?'el mapa de '+S.name:'mi mapa',W-P,148);x.textAlign='left';
+ x.fillStyle=C.blush;x.font='800 280px "Baloo 2", system-ui, sans-serif';x.fillText('2027',P-12,430);
+ x.fillStyle=C.rosa;x.font='italic 400 78px Fraunces, Georgia, serif';
+ let y=530;wrap(x,'mi era '+era(),W-2*P,2).forEach(l=>{x.fillText(l,P,y);y+=88});
+ y+=30;x.fillStyle='rgba(243,184,196,.4)';x.fillRect(P,y,W-2*P,2);y+=70;
+ const label=t=>{x.font='600 30px Inter, system-ui, sans-serif';x.fillStyle=C.rosa;x.fillText(t,P,y);y+=24};
+ label('Cómo quiero que se sienta');
+ x.font='600 34px Inter, system-ui, sans-serif';let px=P,py=y;
+ S.feel.forEach(i=>{const t=MOOD[i][0],w=x.measureText(t).width+56;if(px+w>W-P){px=P;py+=84}
+  rr(x,px,py,w,66,33);x.fillStyle=C.crema;x.fill();x.fillStyle=C.deep;x.fillText(t,px+28,py+44);px+=w+14});
+ y=py+66+80;
+ const colW=(W-2*P-40)/2;
+ [['Suelto',S.soltar],['Sumo',S.sumar]].forEach((c,k)=>{if(!c[1])return;const cx=P+k*(colW+40);
+  x.font='600 30px Inter, system-ui, sans-serif';x.fillStyle=C.rosa;x.fillText(c[0],cx,y);
+  x.font='italic 400 44px Fraunces, Georgia, serif';x.fillStyle=C.blush;wrap(x,c[1],colW,2).forEach((l,j)=>x.fillText(l,cx,y+60+j*52))});
+ if(S.soltar||S.sumar){x.font='italic 400 44px Fraunces, Georgia, serif';const n=Math.max(...[S.soltar,S.sumar].filter(Boolean).map(t=>wrap(x,t,colW,2).length));y+=60+52*(n-1)+90}
+ const objs=[S.o1,S.o2,S.o3].filter(Boolean);
+ if(objs.length){label('Mis objetivos');y+=26;
+  objs.forEach(o=>{tulip(x,P+18,y-4,.62,C.rosa);x.font='600 38px Inter, system-ui, sans-serif';x.fillStyle=C.blush;
+   const ls=wrap(x,o,W-2*P-70,2);ls.forEach((l,j)=>x.fillText(l,P+64,y+j*48));y+=ls.length*48+14});y+=6}
+ const extra=[];if(S.showNum&&S.numero)extra.push(['Mi número',S.numero]);if(S.lanzar)extra.push(['Voy a lanzar',S.lanzar]);if(S.dejo)extra.push(['Dejo de',S.dejo]);x.font='italic 400 46px Fraunces, Georgia, serif';const pH=S.poder?110+wrap(x,S.poder,W-2*P-100,3).length*58:0,lim=1722-pH-40;
+ extra.slice(0,3).forEach(e=>{if(y>lim)return;x.font='600 30px Inter, system-ui, sans-serif';x.fillStyle=C.rosa;x.fillText(e[0]+':',P,y);const lw=x.measureText(e[0]+': ').width;
+  x.font='italic 400 40px Fraunces, Georgia, serif';x.fillStyle=C.blush;x.fillText(wrap(x,e[1],W-2*P-lw,1)[0],P+lw,y);y+=62});
+ if(S.poder){x.font='italic 400 46px Fraunces, Georgia, serif';const ls=wrap(x,S.poder,W-2*P-100,3),bh=110+ls.length*58,by=Math.min(Math.max(y+20,1330),1722-bh);
+  rr(x,P,by,W-2*P,bh,36);x.fillStyle=C.rosa;x.fill();
+  x.font='600 28px Inter, system-ui, sans-serif';x.fillStyle=C.deep;x.fillText('A fin de 2027 quiero poder…',P+50,by+62);
+  x.font='italic 400 46px Fraunces, Georgia, serif';ls.forEach((l,j)=>x.fillText(l,P+50,by+124+j*58))}
+ tulip(x,P+16,1792,.8,C.rosa);
+ x.font='italic 400 40px Fraunces, Georgia, serif';x.fillStyle=C.rosa;x.fillText('todo empieza con una idea.',P+56,1790);
+ x.font='500 28px Inter, system-ui, sans-serif';x.fillStyle=C.crema;x.fillText('Hacé tu mapa en melgalli.com.ar',P+56,1838);
+ return cv.toDataURL('image/png');
+}
+async function reveal(){const url=await draw();$('cardImg').src=url;$('hi').textContent=S.name?S.name+', tu 2027 ya tiene mapa':'Tu 2027 ya tiene mapa';$('cardImg').alt='Tu mapa 2027: mi era '+era()+'. Cómo quiero que se sienta: '+S.feel.map(i=>MOOD[i][0]).join(', ')+'. Objetivos: '+[S.o1,S.o2,S.o3].filter(Boolean).join('; ')+'.'+(S.poder?' A fin de 2027 quiero poder '+S.poder+'.':'');go(6)}
+
+$('dl').onclick=()=>{try{const a=document.createElement('a');a.href=$('cardImg').src;a.download='mi-mapa-2027.png';document.body.appendChild(a);a.click();a.remove();msg('Si no se descargó, mantené apretada la imagen para guardarla.')}catch(e){msg('Mantené apretada la imagen para guardarla.')}};
+$('share').onclick=async()=>{try{const b=await (await fetch($('cardImg').src)).blob(),f=new File([b],'mi-mapa-2027.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Mi mapa 2027 🌷 Hacé el tuyo en melgalli.com.ar @_melgalli'});return}throw 0}
+ catch(e){msg('Guardá la imagen, subila a tus historias y etiquetá a @_melgalli.')}};
+
+// Enter avanza en los pasos
+pages.forEach(p=>p.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]')){e.preventDefault();const b=p.querySelector('[data-next],#make');if(b)b.click()}}));
+
+
+$('gbox').addEventListener('click',()=>{const b=$('gbox');if(b.classList.contains('open'))return;b.classList.add('open');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{$('giftClosed').hidden=true;$('bzcard').hidden=false;$('bzgo').focus({preventScroll:true})},rm?0:750)});
+
+document.querySelectorAll('.sc,.bk').forEach(el=>{const f=()=>el.style.setProperty('--u',el.clientWidth/100+'px');f();new ResizeObserver(f).observe(el)});
+}
+</script>
+</body>
+</html>
