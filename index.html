@@ -234,6 +234,15 @@
     opacity:0; animation:riseIn .8s ease .1s forwards;
   }
   .hero h1 span{ color:var(--rosa); }
+  .hero-news{
+    display:flex; width:fit-content; max-width:100%; margin:0 auto 22px; align-items:center; gap:8px; padding:8px 16px;
+    border:1px solid rgba(243,184,196,0.45); border-radius:999px; position:relative;
+    font-size:14px; font-weight:500; color:var(--blush); text-decoration:none;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .hero-news b{ color:var(--rosa); font-weight:600; }
+  .hero-news:hover{ background:rgba(243,184,196,0.12); border-color:var(--rosa); }
+  .hero-news:focus-visible{ outline:2px solid var(--rosa); outline-offset:3px; }
   .hero-sub{
     position:relative; max-width:600px; margin:24px auto 0;
     font-size:18.5px; line-height:1.62; color:var(--blush); opacity:0;
@@ -770,6 +779,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     <a href="#emprendimientos">emprendimientos</a>
     <a href="#academy">academy</a>
     <a href="#ebooks">ebooks</a>
+    <a href="/2027">tu 2027</a>
     <a href="#contenido">contenido</a>
     <details class="mobile-nav-dropdown">
       <summary>calculadoras</summary>
@@ -784,6 +794,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
 
 <header class="hero">
   <div class="wrap">
+    <a class="hero-news" href="/2027"><b>Nuevo</b> Armá tu mapa 2027 y planificá tu año →</a>
     <div class="eyebrow">marketing y gestión para emprendedoras</div>
     <h1>mel<span>galli</span></h1>
     <p class="hero-sub">Te ayudo a ordenar, planificar y hacer crecer tus emprendimientos desde la experiencia real de gestionarlos todos los días.</p>
@@ -941,6 +952,17 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     </div>
     <div class="ebooks-grid">
       <div class="ebook-card">
+        <span class="ebook-badge">Nuevo · diciembre 2026</span>
+        <div class="ebook-cover">
+          <div class="ec-top">MELGALLI</div>
+          <div class="ec-title">Tus objetivos para 2027</div>
+        </div>
+        <div class="eb-meta">Mapa 2027 + ebook de objetivos</div>
+        <h3>Tus objetivos para 2027</h3>
+        <p>Armá tu mapa 2027 en cinco preguntas y convertilo en objetivos concretos con el ebook.</p>
+        <a class="btn-outline" href="/2027">Empezar mi 2027</a>
+      </div>
+      <div class="ebook-card">
         <span class="ebook-badge">Septiembre 2026</span>
         <div class="ebook-cover">
           <div class="ec-top">MELGALLI</div>
@@ -963,7 +985,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
         <a class="btn-outline" href="30-dias-de-contenido-melgalli.pdf" download>Descargar ebook</a>
       </div>
       <div class="ebook-card">
-        <span class="ebook-badge">Nuevo · noviembre 2026</span>
+        <span class="ebook-badge">Noviembre 2026</span>
         <div class="ebook-cover">
           <div class="ec-top">MELGALLI</div>
           <div class="ec-title">La IA como socia</div>
@@ -1281,6 +1303,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     <li><a href="#emprendimientos">emprendimientos</a></li>
     <li><a href="#academy">academy</a></li>
     <li><a href="#ebooks">ebooks</a></li>
+    <li><a href="/2027">tu 2027</a></li>
     <li><a href="#calculadora">calculadora</a></li>
     <li><a href="https://instagram.com/_melgalli" target="_blank" rel="noopener">instagram</a></li>
   </ul>
