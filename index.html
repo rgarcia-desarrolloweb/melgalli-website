@@ -160,7 +160,8 @@
   }
   .nav-cta:hover{ background:var(--blush); }
   .nav-mobile-hide{ display:flex; }
-  @media (max-width:800px){ .nav-mobile-hide{ display:none; } }
+  /* 1100px: por debajo, los 7 ítems + el botón no entran en una línea y la barra desborda */
+  @media (max-width:1100px){ .nav-mobile-hide{ display:none; } }
 
   .nav-burger{
     display:none; width:38px; height:38px; border:none; background:transparent;
@@ -174,7 +175,7 @@
   .nav-burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
   .nav-burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
   .nav-burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
-  @media (max-width:800px){ .nav-burger{ display:flex; } }
+  @media (max-width:1100px){ .nav-burger{ display:flex; } }
 
   .mobile-menu{
     display:none; flex-direction:column; gap:2px;
@@ -204,7 +205,7 @@
   .mobile-menu .mobile-nav-dropdown-links a:not(.nav-cta){
     font-size:14.5px; padding:12px 0; color:var(--rosa);
   }
-  @media (min-width:801px){ .mobile-menu{ display:none !important; } }
+  @media (min-width:1101px){ .mobile-menu{ display:none !important; } }
 
   /* Ancla de secciones: compensa la altura del nav sticky al llegar por URL con #hash */
   section[id]{ scroll-margin-top:88px; }
@@ -355,23 +356,42 @@
   }
   @media (max-width:760px){ .ventures-grid{ grid-template-columns:1fr; } }
 
-  /* ---------- SERVICIOS (academy + consultoria) ---------- */
-  .services-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  /* ---------- SERVICIOS (consultoría destacada + academy + recursos) ---------- */
+  .services{ padding-top:96px; padding-bottom:96px; }
+  .services .kicker{ font-size:15px; }
+  .services .section-head h2{ font-size:clamp(30px, 4.4vw, 48px); }
+  .services-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
   .service-card{
     background:var(--crema-soft); border:1px solid var(--line-on-crema);
-    border-radius:12px; padding:36px 32px; display:flex; flex-direction:column;
+    border-radius:12px; padding:40px 36px; display:flex; flex-direction:column;
   }
-  .service-card .s-eyebrow{ font-size:13px; font-weight:600; color:var(--bordo); margin-bottom:12px; }
+  .service-card .s-tag{
+    align-self:flex-start; font-size:12.5px; font-weight:600; line-height:1.3;
+    background:var(--crema); color:var(--bordo-deep);
+    padding:5px 11px; border-radius:6px; margin-bottom:16px;
+  }
   .service-card h3{
-    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:26px;
-    color:var(--bordo-deep); text-transform:lowercase; margin-bottom:12px;
+    font-family:'Baloo 2', sans-serif; font-weight:700; font-size:34px; line-height:1.08;
+    color:var(--bordo-deep); text-transform:lowercase; margin-bottom:14px;
   }
-  .service-card p{ font-size:15.5px; line-height:1.65; color:var(--marron); margin-bottom:20px; }
-  .service-list{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:26px; }
-  .service-list li{ display:flex; gap:10px; font-size:14.5px; color:var(--marron); }
+  .service-card p{ font-size:17px; line-height:1.55; color:var(--marron); margin-bottom:20px; }
+  .service-list{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:32px; }
+  .service-list li{ display:flex; gap:10px; font-size:16px; line-height:1.45; color:var(--marron); }
   .service-list li::before{ content:"—"; color:var(--bordo); flex-shrink:0; }
   .service-card .sc-cta{ margin-top:auto; }
-  @media (max-width:760px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card .sc-cta a{ width:100%; min-width:0; padding-left:16px; padding-right:16px; }
+  /* tarjeta destacada: fondo bordó, texto blush */
+  .service-card.featured{ background:var(--bordo); border-color:var(--bordo); }
+  .service-card.featured .s-tag{ background:var(--rosa); }
+  .service-card.featured h3,
+  .service-card.featured p,
+  .service-card.featured .service-list li{ color:var(--blush); }
+  .service-card.featured .service-list li::before{ color:var(--rosa); }
+  /* hasta 1183px las tres columnas quedan angostas: menos padding lateral para que etiqueta y botón entren en una línea */
+  @media (max-width:1183px){ .service-card{ padding-left:28px; padding-right:28px; } }
+  /* tablet y celular: una columna, con la consultoría primero (mismo corte que el menú hamburguesa) */
+  @media (max-width:1100px){ .services-grid{ grid-template-columns:1fr; } .service-card{ padding-left:36px; padding-right:36px; } }
+  @media (max-width:600px){ .services{ padding-top:72px; padding-bottom:72px; } .service-card{ padding:32px 24px; } .service-card h3{ font-size:30px; } }
 
   /* ---------- PILARES ---------- */
   .pillars-grid{
@@ -723,6 +743,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     <div class="nav-logo wordmark">melgalli</div>
     <ul class="nav-links nav-mobile-hide">
       <li><a href="#sobre-mi">sobre mí</a></li>
+      <li><a href="/consultoria">consultoría</a></li>
       <li><a href="#emprendimientos">emprendimientos</a></li>
       <li><a href="#academy">academy</a></li>
       <li><a href="#ebooks">ebooks</a></li>
@@ -737,14 +758,15 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
         </details>
       </li>
     </ul>
-    <!-- TODO(dev): reemplazar por el link de reserva de Google Calendar (Appointment Schedule) -->
-    <a class="nav-cta nav-mobile-hide" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Agendar consultoría</a>
+    <!-- La agenda de reservas solo se enlaza desde /consultoria; el resto de la web lleva a esa página. -->
+    <a class="nav-cta nav-mobile-hide" href="/consultoria">Conocé la consultoría</a>
     <button class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#sobre-mi">sobre mí</a>
+    <a href="/consultoria">consultoría</a>
     <a href="#emprendimientos">emprendimientos</a>
     <a href="#academy">academy</a>
     <a href="#ebooks">ebooks</a>
@@ -756,8 +778,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
         <a href="#calc-roi">Retorno de marketing</a>
       </div>
     </details>
-    <!-- TODO(dev): mismo link de Google Calendar que arriba -->
-    <a class="nav-cta" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Agendar consultoría</a>
+    <a class="nav-cta" href="/consultoria">Conocé la consultoría</a>
   </div>
 </nav>
 
@@ -768,8 +789,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     <p class="hero-sub">Te ayudo a ordenar, planificar y hacer crecer tus emprendimientos desde la experiencia real de gestionarlos todos los días.</p>
     <div class="hero-ctas">
       <a class="btn-primary" href="#academy">Conocé la Academy</a>
-      <!-- TODO(dev): mismo link de Google Calendar que arriba -->
-      <a class="btn-ghost" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Coordiná una consultoría</a>
+      <a class="btn-ghost" href="/consultoria">Conocé la consultoría</a>
     </div>
     <p class="trust-line">Gestiono un café de especialidad, una plataforma para centros de salud y una agencia de comunicación. Todo lo que comparto acá nace de esa experiencia: crear, decidir, resolver y aprender todos los días.</p>
   </div>
@@ -833,30 +853,28 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section-light" id="academy">
+<section class="section-light services" id="academy">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker on-light">Trabajá conmigo</div>
-      <h2 class="on-light">Consultoría 1:1 o formación grupal, según el momento de tu negocio</h2>
-      <p class="on-light">Dos formas de acompañarte a ordenar tus ideas, tomar mejores decisiones y avanzar con un plan claro. Podés elegir una instancia personalizada para resolver un desafío concreto o un proceso grupal para construir bases más sólidas.</p>
+      <div class="kicker on-light">Cómo puedo ayudarte</div>
+      <h2 class="on-light">elegí cómo querés avanzar.</h2>
     </div>
     <div class="services-grid">
-      <div class="service-card">
-        <div class="s-eyebrow">Para resolver un desafío puntual</div>
+      <div class="service-card featured">
+        <div class="s-tag">Programa de 4 semanas</div>
         <h3>Consultoría 1:1</h3>
-        <p>Una sesión personalizada para analizar tu negocio y destrabar eso que hoy te impide avanzar: posicionamiento, contenido, propuesta comercial o planificación general.</p>
+        <p>Estrategia, plan de 90 días y herramientas, armado a medida de tu negocio.</p>
         <ul class="service-list">
-          <li>Análisis previo de tu negocio</li>
-          <li>Encuentro individual de 60 minutos por videollamada</li>
-          <li>Plan de acción escrito con prioridades y próximos pasos</li>
+          <li>5 encuentros por videollamada</li>
+          <li>Grupo de WhatsApp</li>
+          <li>Cupo de 3 clientas por mes</li>
         </ul>
         <div class="sc-cta">
-          <!-- TODO(dev): mismo link de Google Calendar -->
-          <a class="btn-outline" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Coordiná tu consultoría</a>
+          <a class="btn-primary" href="/consultoria">Ver cómo funciona</a>
         </div>
       </div>
       <div class="service-card">
-        <div class="s-eyebrow">Para ordenar y fortalecer tu negocio</div>
+        <div class="s-tag">Para ordenar y fortalecer tu negocio</div>
         <h3>Melgalli Academy</h3>
         <p>Un espacio de formación grupal en marketing y gestión para emprendedoras que están comenzando o necesitan reorganizar su negocio para crecer con mayor claridad.</p>
         <ul class="service-list">
@@ -867,6 +885,19 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
         <div class="sc-cta">
           <!-- TODO(dev): destino a confirmar con Mel — hoy manda a Instagram (DM). Si la Academy termina teniendo fechas fijas, este botón probablemente también debería ir al link de Google Calendar. -->
           <a class="btn-outline" href="https://instagram.com/_melgalli" target="_blank" rel="noopener">Sumate a la próxima edición</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="s-tag">Recursos</div>
+        <h3>Ebooks y herramientas</h3>
+        <p>Guías y calculadoras para ordenar tu negocio, con uno nuevo cada mes.</p>
+        <ul class="service-list">
+          <li>Workbooks para descargar</li>
+          <li>Calculadora de precios</li>
+          <li>Plantillas listas para usar</li>
+        </ul>
+        <div class="sc-cta">
+          <a class="btn-outline" href="#ebooks">Ver los recursos</a>
         </div>
       </div>
     </div>
@@ -951,6 +982,46 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
     <p class="ebooks-note">A medida que sumo nuevos ebooks, vas a poder descargarlos todos desde acá — así esta sección se convierte en tu biblioteca de recursos.</p>
   </div>
 </section>
+
+<!-- ===== BLOQUE «DESPUÉS DEL EBOOK» → /consultoria =====
+     Componente reutilizable: trae su propio CSS y no depende de los estilos de la página.
+     Para sumarlo a otra página de ebook, copiar desde acá hasta el comentario de cierre
+     y pegarlo después del contenido, antes del pie. -->
+<style>
+.mgc-after{background:#FBF0EC;padding:80px clamp(24px,5.5vw,80px);font-family:'Inter',sans-serif;text-align:left}
+.mgc-after *{box-sizing:border-box;margin:0;padding:0}
+.mgc-after-box{max-width:1040px;margin:0 auto;background:#7A3B44;border-radius:12px;padding:56px 64px;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.mgc-after-copy{max-width:600px}
+.mgc-after-kicker{font-size:15px;font-weight:600;line-height:1.3;color:#F3B8C4;margin-bottom:12px}
+.mgc-after h2{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:40px;line-height:1.14;letter-spacing:-.01em;text-transform:lowercase;text-wrap:balance;color:#FBF0EC;margin-bottom:16px}
+.mgc-after-text{font-size:18px;line-height:1.6;color:rgba(251,240,236,.9)}
+.mgc-after-cta{flex-shrink:0;text-align:center}
+.mgc-after-btn{display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;border-radius:8px;background:#F0DDBF;color:#632F37;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s ease,transform .2s ease}
+.mgc-after-btn:hover{background:#FBF0EC;transform:translateY(-2px)}
+.mgc-after-btn:focus-visible{outline:2px solid #F3B8C4;outline-offset:3px}
+.mgc-after-price{margin-top:14px;font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:16px;line-height:1.3;color:#F3B8C4}
+@media (max-width:760px){
+  .mgc-after{padding:56px 24px}
+  .mgc-after-box{flex-direction:column;align-items:stretch;gap:28px;padding:36px 28px}
+  .mgc-after h2{font-size:28px}
+  .mgc-after-btn{display:flex;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.mgc-after-btn{transition:none}}
+</style>
+<section class="mgc-after" aria-labelledby="mgc-after-title">
+  <div class="mgc-after-box">
+    <div class="mgc-after-copy">
+      <p class="mgc-after-kicker">Después del ebook</p>
+      <h2 id="mgc-after-title">¿querés aplicarlo a tu negocio con acompañamiento?</h2>
+      <p class="mgc-after-text">En la consultoría 1:1 armamos juntas tu estrategia y un plan de 90 días a medida de tu proyecto.</p>
+    </div>
+    <div class="mgc-after-cta">
+      <a class="mgc-after-btn" href="/consultoria">Ver la consultoría</a>
+      <p class="mgc-after-price">4 semanas · USD 390</p>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN BLOQUE «DESPUÉS DEL EBOOK» ===== -->
 
 <section class="calc-section" id="calculadora">
   <div class="wrap">
@@ -1151,7 +1222,7 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
         </div>
         <dl class="metrics" id="roi-metrics"></dl>
         <div class="tip"><b id="roi-tip-title"></b><span id="roi-tip"></span></div>
-        <a class="cta" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Coordiná una consultoría</a>
+        <a class="cta" href="/consultoria">Conocé la consultoría</a>
         <p class="sign">todo empieza con una idea 🌷</p>
       </div>
     </aside>
@@ -1194,10 +1265,9 @@ src="https://www.facebook.com/tr?id=1858274145503502&ev=PageView&noscript=1"
 <section class="closing">
   <div class="wrap closing-inner">
     <h2>¿Cómo te gustaría avanzar?</h2>
-    <p>Si necesitás resolver un desafío puntual, podemos trabajarlo juntas en una consultoría personalizada. Si querés construir o reorganizar las bases de tu negocio, te espero en la próxima edición de Melgalli Academy.</p>
+    <p>Si querés una mirada personalizada sobre tu negocio, en la consultoría 1:1 trabajamos juntas durante 4 semanas para armar tu estrategia y un plan de 90 días a medida de tu proyecto. Si querés construir o reorganizar las bases de tu negocio, te espero en la próxima edición de Melgalli Academy.</p>
     <div class="closing-ctas">
-      <!-- TODO(dev): mismo link de Google Calendar -->
-      <a class="btn-primary" href="https://melgalli.youcanbook.me/" target="_blank" rel="noopener">Coordiná una consultoría</a>
+      <a class="btn-primary" href="/consultoria">Conocé la consultoría</a>
       <a class="btn-ghost" href="#academy">Ver la Academy</a>
     </div>
   </div>
